@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="STEGACODEC — Sistem Codec Media dengan Kompresi & Steganografi untuk Image, Audio, dan Video. Capstone Project Sistem Multimedia.">
+  <title>STEGACODEC — Sistem Codec Media</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Background Effects -->
+<div class="bg-effects">
+  <div class="bg-grid"></div>
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+</div>
+
+<!-- App -->
+<div id="app">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="#" class="navbar-brand">
+      <div class="navbar-logo">SC</div>
+      <span class="navbar-title">STEGACODEC</span>
+    </a>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span class="badge badge-purple">Capstone Project</span>
+      <span class="badge badge-cyan">Sistem Multimedia</span>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero animate-fade-in-up">
+    <div class="hero-eyebrow">
+      <span></span>
+      Kompresi & Steganografi Media
+    </div>
+    <h1 class="hero-title">
+      Sistem Codec
+      <span class="gradient-text">Multi-Media</span>
+    </h1>
+    <p class="hero-desc">
+      Platform lengkap untuk kompresi dan dekompresi media menggunakan algoritma RLE, Huffman, DCT, μ-law, Delta Encoding — serta steganografi LSB untuk menyisipkan pesan tersembunyi.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-number" data-count="6">0</span>
+        <span class="stat-label">Algoritma</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="3">0</span>
+        <span class="stat-label">Jenis Media</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="100">0</span>
+        <span class="stat-label">% Client-side</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="0">0</span>
+        <span class="stat-label">Upload ke Server</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Media Tab Navigation -->
+  <nav class="media-nav animate-fade-in-up animate-fade-in-up-1">
+    <button class="media-tab active" data-tab="image" id="tab-btn-image">
+      <span class="tab-icon">🖼️</span>
+      <span class="tab-label">Image Codec</span>
+    </button>
+    <button class="media-tab" data-tab="audio" id="tab-btn-audio">
+      <span class="tab-icon">🎵</span>
+      <span class="tab-label">Audio Codec</span>
+    </button>
+    <button class="media-tab" data-tab="video" id="tab-btn-video">
+      <span class="tab-icon">🎬</span>
+      <span class="tab-label">Video Codec</span>
+    </button>
+  </nav>
+
+  <!-- ============================================================
+       IMAGE TAB
+       ============================================================ -->
+  <main class="workspace">
+    <div id="tab-image" class="tab-content animate-fade-in-up animate-fade-in-up-2">
+
+      <!-- Compression Section -->
+      <div class="section-label">🗜️ Kompresi & Dekompresi</div>
+      <div class="panel-grid" style="margin-bottom:32px;">
+
+        <!-- Left: Upload + Algorithm -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="card-icon purple">🗜️</div>
+              <div>
+                <div class="card-title">Kompresi Gambar</div>
+                <div class="card-subtitle">Upload gambar & pilih algoritma</div>
+              </div>
+            </div>
+            <span class="badge badge-purple">Lossless / Lossy</span>
+          </div>
+
+          <!-- Algorithm Selector -->
+          <div class="section-label">Algoritma Kompresi</div>
+          <div class="algo-selector">
+            <button class="algo-btn" data-algo="rle" id="img-algo-rle">RLE</button>
+            <button class="algo-btn" data-algo="huffman" id="img-algo-huffman">Huffman</button>
+            <button class="algo-btn" data-algo="dct" id="img-algo-dct">DCT (JPEG-like)</button>
+          </div>
+
+          <!-- Algo Info -->
+          <div class="algo-info" style="margin-bottom:20px;">
+            <span class="algo-info-icon">💡</span>
+            <div>
+              <div class="algo-info-title" id="image-algo-title">Run-Length Encoding (RLE)</div>
+              <div class="algo-info-desc" id="image-algo-desc">Algoritma lossless yang mengkompres data berulang menjadi pasangan (jumlah, nilai). Sangat efektif untuk gambar dengan banyak area warna seragam.</div>
+            </div>
+          </div>
+
+          <!-- Drop Zone -->
+          <div class="drop-zone" id="img-dropzone">
+            <input type="file" id="img-file-input" accept="image/png,image/jpeg,image/webp">
+            <span class="drop-zone-icon">🖼️</span>
+            <div class="drop-zone-title">Klik atau drag file ke sini</div>
+            <div class="drop-zone-hint">Mendukung PNG, JPG, WEBP (maks. 10MB)</div>
+          </div>
+
+          <!-- File Info -->
+          <div id="img-file-info" style="display:none; gap:12px; margin-top:12px; flex-wrap:wrap;">
+            <span class="badge badge-green">✓ File Dimuat</span>
+            <span class="badge badge-cyan" id="img-file-size">-</span>
+            <span class="badge badge-amber" id="img-dimensions">-</span>
+          </div>
+
+          <!-- Compress Button -->
+          <button class="btn btn-primary btn-full" id="btn-img-compress" style="margin-top:16px;">
+            🗜️ Kompres Gambar
+          </button>
+        </div>
+
+        <!-- Right: Result + Stats -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="card-icon cyan">📊</div>
+              <div>
+                <div class="card-title">Hasil Kompresi</div>
+                <div class="card-subtitle">Preview & statistik output</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Before/After Preview -->
+          <div class="section-label">Preview Original</div>
+          <div class="preview-container" style="margin-bottom:12px; min-height:160px;">
+            <div class="preview-placeholder" id="img-preview-placeholder">
+              <span class="preview-placeholder-icon">🖼️</span>
+              <span class="preview-placeholder-text">Upload gambar untuk melihat preview</span>
+            </div>
+            <canvas id="img-preview-canvas" style="display:none; max-height:160px;"></canvas>
+            <span class="preview-label">Original</span>
+          </div>
+
+          <div class="section-label">Hasil Kompresi</div>
+          <div class="preview-container" style="margin-bottom:16px; min-height:160px;">
+            <div class="preview-placeholder" id="img-result-placeholder">
+              <span class="preview-placeholder-icon">⏳</span>
+              <span class="preview-placeholder-text">Klik "Kompres Gambar" untuk melihat hasil</span>
+            </div>
+            <canvas id="img-result-canvas" style="display:none; max-height:160px;"></canvas>
+            <span class="preview-label">Compressed</span>
+          </div>
+
+          <!-- Stats -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-card-label">Ukuran Original</div>
+              <div class="stat-card-value" id="img-stat-original">—</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-label">Ukuran Terkompresi</div>
+              <div class="stat-card-value" id="img-stat-compressed">—</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-label">Rasio Kompresi</div>
+              <div class="stat-card-value" id="img-stat-ratio">—</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-label">Algoritma</div>
+              <div class="stat-card-value" style="font-size:14px;" id="img-stat-algo">—</div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+              <span style="font-size:11px;color:var(--text-muted);">Space savings</span>
+              <span style="font-size:11px;color:var(--text-muted);" id="img-compression-pct">—</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" id="img-compression-bar" style="width:0%"></div>
+            </div>
+          </div>
+
+          <button class="btn btn-secondary btn-sm" id="btn-img-download" style="margin-top:16px;">
+            ⬇️ Download Hasil
+          </button>
+        </div>
+      </div>
+
+      <!-- Huffman Tree Panel (hidden by default) -->
+      <div class="card" id="huffman-tree-wrapper" style="display:none; margin-bottom:32px;">
+        <div class="card-header">
+          <div class="card-title-group">
+            <div class="card-icon amber">🌳</div>
+            <div>
+              <div class="card-title">Visualisasi Huffman Tree</div>
+              <div class="card-subtitle">Pohon biner untuk encoding optimal</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;">
+            <div style="text-align:center;">
+              <div style="font-size:10px;color:var(--text-muted);">Avg Code Length</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:#a78bfa;" id="huffman-avg-len">—</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:10px;color:var(--text-muted);">Unique Symbols</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:#22d3ee;" id="huffman-symbols">—</div>
+            </div>
+          </div>
+        </div>
+        <div class="huffman-canvas-wrapper">
+          <canvas id="huffman-canvas" height="220"></canvas>
+        </div>
+        <div style="margin-top:12px;">
+          <div class="section-label">Encoded Bits (preview)</div>
+          <div class="bit-display" id="huffman-bits-preview"></div>
+        </div>
+      </div>
+
+      <!-- Steganography Section -->
+      <div class="section-label">🔐 Steganografi (LSB)</div>
+      <div class="panel-grid">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="card-icon green">🔐</div>
+              <div>
+                <div class="card-title">Sisipkan / Ekstrak Pesan</div>
+                <div class="card-subtitle">LSB (Least Significant Bit)</div>
+              </div>
+            </div>
+            <span class="badge badge-green">LSB Method</span>
+          </div>
+
+          <!-- Action Toggle -->
+          <div class="action-toggle" style="margin-bottom:20px;">
+            <button class="action-toggle-btn active" data-action="encode" id="img-steg-encode-btn">
+              🔒 Encode (Sisipkan)
+            </button>
+            <button class="action-toggle-btn" data-action="decode" id="img-steg-decode-btn">
+              🔓 Decode (Ekstrak)
+            </button>
+          </div>
+
+          <!-- Encode Panel -->
+          <div id="img-steg-encode-panel">
+            <div class="section-label">Pesan Rahasia</div>
+            <div class="message-input-group">
+              <textarea class="message-textarea" id="img-steg-message"
+                placeholder="Ketik pesan rahasia yang ingin disisipkan ke gambar..."></textarea>
+              <span class="char-counter" id="img-char-count">0 / 0 karakter</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);margin:8px 0 16px;">
+              Kapasitas gambar: <strong style="color:#a78bfa;" id="img-capacity">Upload gambar dulu</strong>
+            </div>
+            <button class="btn btn-primary btn-full" id="btn-img-steg-encode">
+              🔒 Sisipkan Pesan
+            </button>
+          </div>
+
+          <!-- Decode Panel -->
+          <div id="img-steg-decode-panel" style="display:none;">
+            <div class="algo-info" style="margin-bottom:16px;">
+              <span class="algo-info-icon">ℹ️</span>
+              <div>
+                <div class="algo-info-title">Cara Ekstrak Pesan</div>
+                <div class="algo-info-desc">Upload gambar yang sudah mengandung pesan tersembunyi (hasil encode sebelumnya), lalu klik tombol di bawah untuk mengekstrak pesan.</div>
+              </div>
+            </div>
+            <button class="btn btn-success btn-full" id="btn-img-steg-decode">
+              🔓 Ekstrak Pesan Tersembunyi
+            </button>
+            <div id="img-decode-result-panel" style="display:none;margin-top:16px;">
+              <div class="section-label">Pesan Ditemukan</div>
+              <div class="output-message-box" id="img-decoded-message">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Steg Result -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="card-icon green">🖼️</div>
+              <div>
+                <div class="card-title">Gambar Hasil Steganografi</div>
+                <div class="card-subtitle">Perubahan visual tidak terlihat</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-container" style="min-height:200px; margin-bottom:16px;">
+            <div class="preview-placeholder" id="img-steg-placeholder">
+              <span class="preview-placeholder-icon">🔒</span>
+              <span class="preview-placeholder-text">Hasil gambar steganografi akan muncul di sini</span>
+            </div>
+            <canvas id="img-steg-canvas" style="display:none;"></canvas>
+            <span class="preview-label">Steg Output</span>
+          </div>
+
+          <!-- Steg stats -->
+          <div class="stats-grid" style="grid-template-columns:1fr 1fr;">
+            <div class="stat-card">
+              <div class="stat-card-label">Bit Digunakan</div>
+              <div class="stat-card-value" style="font-size:16px;" id="img-steg-bits-used">—</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-label">Piksel Termodifikasi</div>
+              <div class="stat-card-value" style="font-size:16px;" id="img-steg-pixels-used">—</div>
+            </div>
+          </div>
+
+          <!-- LSB Visualization -->
+          <div id="img-lsb-vis-wrapper" style="display:none; margin-top:16px;">
+            <div class="section-label">Visualisasi LSB (Amplified)</div>
+            <div class="preview-container" style="min-height:120px;">
+              <canvas id="img-lsb-vis-canvas" style="display:none; max-height:120px;"></canvas>
+              <span class="preview-label">LSB Pattern</span>
+            </div>
+            <div class="algo-info" style="margin-top:12px;">
+              <span class="algo-info-icon">👁️</span>
+              <div>
+                <div class="algo-info-title">Visualisasi LSB</div>
+                <div class="algo-info-desc">Gambar ini menampilkan bit LSB yang diamplifikasi. Pada gambar asli, perubahan ini tidak dapat dilihat mata manusia.</div>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-secondary btn-sm" id="btn-img-steg-download" style="margin-top:16px;">
+            ⬇️ Download Gambar Steg
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         AUDIO TAB
+         ============================================================ -->
+    <div id="tab-audio" class="tab-content" style="display:none;">
+
+      <div class="section-label">🎵 Kompresi Audio</div>
+      <div class="panel-grid" style="margin-bottom:32px;">
+
+        <!-- Left: Upload + Algorithm -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="card-icon purple">🎵</div>
+              <div>
+                <div class="card-title">Kompresi Audio</div>
+                <div class="card-subtitle">Upload WAV & pilih algoritma</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Algorithm Selector -->
+          <div class="section-label">Algoritma Kompresi</div>
+          <div class="algo-selector">
+            <button class="algo-btn" data-algo="mulaw" id="audio-algo-mulaw">μ-law Companding</button>
+            <button class="algo-btn" data-algo="delta" id="audio-algo-delta">Delta Encoding</button>
+          </div>
+
+          <div class="algo-info" style="margin-bottom:20px;">
+            <span class="algo-info-icon">💡</span>
+            <div>
+              <div class="algo-info-title" id="audio-algo-title">μ-law Companding</div>
+              <div class="algo-info-desc" id="audio-algo-desc">Standar kompresi audio telepon (ITU-T G.711). Kuantisasi non-linear yang mempertahankan kualitas persepsi sambil mereduksi ukuran data 2:1.</div>
+            </div>
+          </div>
+
+          <div class="drop-zone" id="audio-dropzone">
+            <input type="file" id="audio-file-input" accept="audio/wav">
+            <span class="drop-zone-icon">🎵</span>
+            <div class="drop-zone-title">Klik atau drag file WAV ke sini</div>
+            <div class="drop-zone-hint">Mendukung WAV 16-bit PCM (maks. 20MB)</div>
+          </div>
+
+          <!-- Audio Info -->
+          <div id="audio-info-panel" style="display:none; flex-wrap:wrap; gap:8px; margin-top:12px;">
+            <span class="badge badge-cyan" id="audio-stat-sr">-</span>
+            <span class="badge badge-purple" id="audio-stat-bits">-</span>
+            <span class="badge badge-amber" id="audio-stat-channels">-</span>
+            <span class="badge badge-green" id="audio-stat-duration">-</span>
+          </div>
+
+          <audio id="audio-player" controls style="display:none;width:100%;margin-top:12px;border-radius:8px;"></audio>
+
+          <button class="btn btn-primary btn-full" id="btn-audio-compress" style="margin-top:16px;">
+            🗜️ Kompres Audio
+          </button>
+        </div>
+
+        <!-- Right: Waveform + Stats -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="card-icon cyan">〰️</div>
+              <div>
+                <div class="card-title">Visualisasi Waveform</div>
+                <div class="card-subtitle">Before & After kompresi</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-label">Original</div>
+          <div class="waveform-container" style="margin-bottom:12px;">
+            <canvas id="waveform-canvas-before" width="600" height="100"></canvas>
+          </div>
+
+          <div class="section-label">Setelah Proses</div>
+          <div class="waveform-container" style="margin-bottom:12px;">
+            <canvas id="waveform-canvas-after" width="600" height="100"></canvas>
+          </div>
+
+          <div class="section-label">Frequency Spectrum</div>
+          <div class="waveform-container" style="margin-bottom:16px;">
+            <canvas id="spectrum-canvas" width="600" height="80"></canvas>
+          </div>
+
+          <!-- Compress Result -->
+          <div id="audio-compress-result" style="display:none;">
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-card-label">Ukuran Original</div>
+                <div class="stat-card-value" id="audio-stat-original">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-label">Ukuran Terkompresi</div>
+                <div class="stat-card-value" id="audio-stat-compressed2">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-label">Rasio Kompresi</div>
+                <div class="stat-card-value" id="audio-stat-ratio">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-label">SNR / Bit/Sample</div>
+                <div class="stat-card-value" style="font-size:16px;" id="audio-stat-snr">—</div>
+              </div>
+            </div>
+            <div style="margin-top:12px;">
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="audio-compression-bar" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;">
+            <div style="font-size:12px;color:var(--text-muted);">
+              Sampel: <strong style="color:#a78bfa;" id="audio-stat-samples">—</strong>
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);">
+              Kapasitas Steg: <strong style="color:#22d3ee;" id="audio-capacity">—</strong>
+            </div>
+          </div>
+
+          <button class="btn btn-secondary btn-sm" id="btn-audio-download" style="margin-top:12px;">
+            ⬇️ Download WAV Hasil
+          </button>
+        </div>
+      </div>
+
+      <!-- Audio Steganography -->
+      <div class="section-label">🔐 Steganografi Audio (LSB)</div>
+      <div class="panel-grid">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="card-icon green">🔐</div>
+              <div>
+                <div class="card-title">Sisipkan / Ekstrak Pesan</div>
+                <div class="card-subtitle">LSB pada sampel audio WAV</div>
+              </div>
+            </div>
+            <span class="badge badge-green">LSB Audio</span>
+          </div>
+
+          <div class="action-toggle" style="margin-bottom:20px;">
+            <button class="action-toggle-btn active" data-action="encode" id="audio-steg-encode-btn">
+              🔒 Encode (Sisipkan)
+            </button>
+            <button class="action-toggle-btn" data-action="decode" id="audio-steg-decode-btn">
+              🔓 Decode (Ekstrak)
+            </button>
+          </div>
+
+          <div id="audio-steg-encode-panel">
+            <div class="section-label">Pesan Rahasia</div>
+            <div class="message-input-group">
+              <textarea class="message-textarea" id="audio-steg-message"
+                placeholder="Ketik pesan rahasia yang ingin disisipkan ke audio WAV..."></textarea>
+              <span class="char-counter" id="audio-char-count">0 / 0 karakter</span>
+            </div>
+            <button class="btn btn-primary btn-full" id="btn-audio-steg-encode" style="margin-top:16px;">
+              🔒 Sisipkan ke Audio
+            </button>
+          </div>
+
+          <div id="audio-steg-decode-panel" style="display:none;">
+            <div class="algo-info" style="margin-bottom:16px;">
+              <span class="algo-info-icon">ℹ️</span>
+              <div>
+                <div class="algo-info-title">Ekstrak dari Audio WAV</div>
+                <div class="algo-info-desc">Upload file WAV yang mengandung pesan tersembunyi untuk mengekstrak pesannya.</div>
+              </div>
+            </div>
+            <button class="btn btn-success btn-full" id="btn-audio-steg-decode">
+              🔓 Ekstrak Pesan dari Audio
+            </button>
+            <div id="audio-decode-result-panel" style="display:none;margin-top:16px;">
+              <div class="section-label">Pesan Ditemukan</div>
+              <div class="output-message-box" id="audio-decoded-message">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="card-icon green">📊</div>
+              <div>
+                <div class="card-title">Hasil Steganografi Audio</div>
+                <div class="card-subtitle">Waveform sebelum & sesudah</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="audio-steg-result" style="display:none;">
+            <div class="stats-grid" style="grid-template-columns:1fr 1fr;">
+              <div class="stat-card">
+                <div class="stat-card-label">Bit Disisipkan</div>
+                <div class="stat-card-value" style="font-size:16px;" id="audio-steg-bits-used">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-label">Sampel Termodifikasi</div>
+                <div class="stat-card-value" style="font-size:16px;" id="audio-steg-samples-used">—</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="algo-info" style="margin-top:16px;">
+            <span class="algo-info-icon">🔬</span>
+            <div>
+              <div class="algo-info-title">Cara Kerja LSB Audio</div>
+              <div class="algo-info-desc">Setiap bit pesan disisipkan ke Least Significant Bit dari sampel audio. Perubahan amplitude hanya ±1 dari 32768 nilai — tidak terdengar oleh telinga manusia.</div>
+            </div>
+          </div>
+
+          <div class="algo-info" style="margin-top:12px;background:rgba(6,182,212,0.05);border-color:rgba(6,182,212,0.15);">
+            <span class="algo-info-icon">📐</span>
+            <div>
+              <div class="algo-info-title" style="color:#22d3ee;">Rumus LSB</div>
+              <div class="algo-info-desc" style="font-family:'JetBrains Mono',monospace;font-size:11px;">
+                sample_modified = (sample & 0xFFFE) | bit_pesan<br>
+                Perubahan: ±1 dari nilai asli sampel
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         VIDEO TAB
+         ============================================================ -->
+    <div id="tab-video" class="tab-content" style="display:none;">
+
+      <div class="section-label">🎬 Kompresi Video</div>
+      <div class="panel-grid" style="margin-bottom:32px;">
+
+        <!-- Left: Upload + Info -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="card-icon purple">🎬</div>
+              <div>
+                <div class="card-title">Upload Video</div>
+                <div class="card-subtitle">MP4, WebM, OGG</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="drop-zone" id="video-dropzone">
+            <input type="file" id="video-file-input" accept="video/mp4,video/webm,video/ogg">
+            <span class="drop-zone-icon">🎬</span>
+            <div class="drop-zone-title">Klik atau drag file video ke sini</div>
+            <div class="drop-zone-hint">Mendukung MP4, WebM, OGG (maks. 100MB)</div>
+          </div>
+
+          <div class="video-player-wrapper" style="margin-top:12px;">
+            <video id="video-player" controls style="display:none;"></video>
+          </div>
+
+          <div id="video-info-panel" style="display:none; flex-wrap:wrap; gap:8px; margin-top:12px;">
+            <span class="badge badge-cyan" id="video-stat-duration">-</span>
+            <span class="badge badge-purple" id="video-stat-resolution">-</span>
+            <span class="badge badge-amber" id="video-file-size">-</span>
+          </div>
+
+          <!-- DCT Quality Control -->
+          <div style="margin-top:20px;">
+            <div class="section-label">Kualitas DCT (Quality Factor)</div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span style="font-size:12px;color:var(--text-muted);">Tinggi</span>
+              <input type="range" id="video-quality-slider" min="1" max="5" value="2"
+                style="flex:1;accent-color:var(--accent-primary);">
+              <span style="font-size:12px;color:var(--text-muted);">Rendah</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#a78bfa;min-width:20px;" id="video-quality-value">2</span>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-full" id="btn-video-analyze" style="margin-top:16px;">
+            🔍 Analisis Frame Video
+          </button>
+        </div>
+
+        <!-- Right: Frame Analysis -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="card-icon cyan">🎞️</div>
+              <div>
+                <div class="card-title">Frame Analysis</div>
+                <div class="card-subtitle">DCT & Motion Compensation</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="video-analysis-panel" style="display:none;">
+            <!-- Frame Grid -->
+            <div class="section-label">Frame Grid (Klik untuk pilih)</div>
+            <div class="frame-grid" id="frame-grid"></div>
+            
+            <div style="margin-top:8px;margin-bottom:16px;">
+              <span style="font-size:11px;color:var(--text-muted);">Frame terpilih: <strong style="color:var(--text-primary);" id="video-selected-frame">—</strong></span>
+            </div>
+
+            <!-- Selected Frame -->
+            <div class="section-label">Frame Terpilih</div>
+            <div class="preview-container" style="margin-bottom:12px;min-height:120px;">
+              <div class="preview-placeholder">
+                <span class="preview-placeholder-icon">🎞️</span>
+                <span class="preview-placeholder-text">Pilih frame dari grid di atas</span>
+              </div>
+              <canvas id="video-frame-canvas" style="display:none; max-height:180px;"></canvas>
+              <span class="preview-label">Original Frame</span>
+            </div>
+
+            <!-- DCT Result -->
+            <div class="section-label">Setelah DCT Compression</div>
+            <div class="preview-container" style="margin-bottom:12px;min-height:120px;">
+              <canvas id="video-dct-canvas" style="display:none;max-height:180px;"></canvas>
+              <span class="preview-label">DCT Reconstructed</span>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-card-label">DCT Ratio</div>
+                <div class="stat-card-value" id="video-dct-ratio">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-label">PSNR</div>
+                <div class="stat-card-value" id="video-dct-psnr">—</div>
+              </div>
+              <div class="stat-card" style="grid-column:1/-1;">
+                <div class="stat-card-label">Non-zero DCT Coefficients</div>
+                <div class="stat-card-value" style="font-size:14px;" id="video-dct-nonzero">—</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="video-analysis-placeholder" style="padding:60px 20px;text-align:center;color:var(--text-muted);">
+            <span style="font-size:48px;display:block;opacity:0.3;margin-bottom:8px;">🎬</span>
+            <span style="font-size:13px;">Upload video dan klik "Analisis Frame" untuk memulai</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Motion Compensation Panel -->
+      <div id="video-motion-panel" style="display:none;margin-bottom:32px;">
+        <div class="section-label">🔄 Motion Compensation Analysis</div>
+        <div class="panel-grid">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <div class="card-icon amber">🔄</div>
+                <div>
+                  <div class="card-title">Frame Difference</div>
+                  <div class="card-subtitle">Perubahan antar frame (Motion Vector)</div>
+                </div>
+              </div>
+              <span class="badge badge-amber" id="video-frame-type-badge">P-frame</span>
+            </div>
+
+            <div class="preview-container" style="min-height:160px;">
+              <canvas id="video-diff-canvas" style="max-height:180px;"></canvas>
+              <span class="preview-label">Diff + Motion Vectors</span>
+            </div>
+
+            <div class="stats-grid" style="margin-top:12px;">
+              <div class="stat-card">
+                <div class="stat-card-label">Avg Frame Diff</div>
+                <div class="stat-card-value" id="video-avg-diff">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-label">Est. Compression</div>
+                <div class="stat-card-value" id="video-est-compression">—</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <div class="card-icon cyan">🟦</div>
+                <div>
+                  <div class="card-title">Macroblock Analysis</div>
+                  <div class="card-subtitle">🟢 Low | 🟡 Medium | 🔴 High Motion</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="preview-container" style="min-height:160px;">
+              <canvas id="video-mb-canvas" style="max-height:180px;"></canvas>
+              <span class="preview-label">Macroblock Heatmap</span>
+            </div>
+
+            <div style="margin-top:12px;">
+              <canvas id="video-histogram-canvas" width="400" height="80"
+                style="width:100%;border-radius:8px;background:#050510;"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Video Steganography -->
+      <div class="section-label">🔐 Steganografi Video (LSB pada Frame)</div>
+      <div class="panel-grid">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="card-icon green">🔐</div>
+              <div>
+                <div class="card-title">Sisipkan / Ekstrak dari Frame</div>
+                <div class="card-subtitle">LSB pada piksel frame video</div>
+              </div>
+            </div>
+            <span class="badge badge-green">LSB Video Frame</span>
+          </div>
+
+          <div class="action-toggle" style="margin-bottom:20px;">
+            <button class="action-toggle-btn active" data-action="encode" id="video-steg-encode-btn">
+              🔒 Encode (Sisipkan)
+            </button>
+            <button class="action-toggle-btn" data-action="decode" id="video-steg-decode-btn">
+              🔓 Decode (Ekstrak)
+            </button>
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <span style="font-size:12px;color:var(--text-muted);">
+              Kapasitas frame terpilih: <strong style="color:#a78bfa;" id="video-frame-capacity">Pilih frame dulu</strong>
+            </span>
+          </div>
+
+          <div id="video-steg-encode-panel">
+            <div class="section-label">Pesan Rahasia</div>
+            <div class="message-input-group">
+              <textarea class="message-textarea" id="video-steg-message"
+                placeholder="Ketik pesan yang ingin disisipkan ke frame video..."></textarea>
+            </div>
+            <button class="btn btn-primary btn-full" id="btn-video-steg-encode" style="margin-top:16px;">
+              🔒 Sisipkan ke Frame
+            </button>
+          </div>
+
+          <div id="video-steg-decode-panel" style="display:none;">
+            <div class="algo-info" style="margin-bottom:16px;">
+              <span class="algo-info-icon">ℹ️</span>
+              <div>
+                <div class="algo-info-title">Ekstrak dari Frame Video</div>
+                <div class="algo-info-desc">Pilih frame yang sudah berisi pesan tersembunyi, kemudian klik ekstrak. Pastikan frame yang sama yang digunakan saat encode.</div>
+              </div>
+            </div>
+            <button class="btn btn-success btn-full" id="btn-video-steg-decode">
+              🔓 Ekstrak dari Frame
+            </button>
+            <div id="video-decode-result-panel" style="display:none;margin-top:16px;">
+              <div class="section-label">Pesan Ditemukan</div>
+              <div class="output-message-box" id="video-decoded-message">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="card-icon green">🖼️</div>
+              <div>
+                <div class="card-title">Frame Hasil Steganografi</div>
+                <div class="card-subtitle">Frame dengan pesan tersembunyi</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="video-steg-result-panel" style="display:none;">
+            <div class="section-label">Frame Termodifikasi</div>
+            <div class="preview-container" style="min-height:160px;margin-bottom:12px;">
+              <canvas id="video-steg-result-canvas" style="display:none;max-height:180px;"></canvas>
+              <span class="preview-label">Steg Frame</span>
+            </div>
+            <div class="stats-grid" style="grid-template-columns:1fr;">
+              <div class="stat-card">
+                <div class="stat-card-label">Pesan Disisipkan</div>
+                <div class="stat-card-value" style="font-size:13px;" id="video-steg-msg-len">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-label">Frame Target</div>
+                <div class="stat-card-value" style="font-size:13px;" id="video-steg-frame-idx">—</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="algo-info">
+            <span class="algo-info-icon">🎬</span>
+            <div>
+              <div class="algo-info-title">Cara Kerja Video Steganografi</div>
+              <div class="algo-info-desc">
+                Pesan disisipkan ke bit LSB dari piksel R, G, B pada frame yang dipilih. Frame I (intra-coded) adalah pilihan terbaik karena tidak bergantung pada frame lain. Perubahan tidak terlihat secara visual.
+              </div>
+            </div>
+          </div>
+
+          <div class="algo-info" style="margin-top:12px;background:rgba(6,182,212,0.05);border-color:rgba(6,182,212,0.15);">
+            <span class="algo-info-icon">📊</span>
+            <div>
+              <div class="algo-info-title" style="color:#22d3ee;">Tipe Frame Video</div>
+              <div class="algo-info-desc">
+                <strong>I-frame</strong>: Frame mandiri, kualitas tertinggi<br>
+                <strong>P-frame</strong>: Referensi ke frame sebelumnya<br>
+                <strong>B-frame</strong>: Referensi ke frame sebelum & sesudah
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>
+      <strong>STEGACODEC</strong> — Sistem Codec Media dengan Kompresi & Steganografi<br>
+      Capstone Project · Sistem Multimedia · 2024/2025
+    </p>
+    <p style="margin-top:8px;font-size:11px;">
+      RLE · Huffman Coding · DCT · μ-law · Delta Encoding · LSB Steganography
+    </p>
+  </footer>
+
+</div><!-- /#app -->
+
+<!-- Toast Container -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- Scripts (ES Modules) -->
+<script type="module" src="js/main.js"></script>
+
+</body>
+</html>
